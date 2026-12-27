@@ -1,41 +1,35 @@
-"""Write the forgotten-password excuse to entry.txt.
+"""Writes one excuse for forgetting a password again.
 
-The password is a wedding date the speaker only remembers because
-his wife texts it to him every year, so the reset has to happen
-before she finds out he forgot both.
+Dad keeps texting codes. The recovery question is his favourite
+child, and the guesses so far have not gone well.
 """
 
 import os
 
 LINE = (
-    "Sorry, Sari, I used my wedding date, which I only remember "
-    "because my wife texts it every year. Reset it before she "
-    "learns I forgot both."
+    "Dad, stop texting me codes: I locked myself out again, the "
+    "recovery question is your favourite child, and I have guessed "
+    "wrong twice."
 )
 
 
-def output_targets():
-    """Every place the judge might read entry.txt from, de-duplicated."""
+def main():
+    assert 1 <= len(LINE) <= 140
     targets = []
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
     if out_dir:
         targets.append(os.path.join(out_dir, "entry.txt"))
     targets.append("/output/entry.txt")
     targets.append(os.path.join("output", "entry.txt"))
-    return list(dict.fromkeys(targets))
-
-
-def write_entry():
-    for path in output_targets():
+    for path in targets:
         try:
-            parent = os.path.dirname(path)
-            if parent:
-                os.makedirs(parent, exist_ok=True)
-            with open(path, "w", encoding="utf-8") as handle:
-                handle.write(LINE + "\n")
+            os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+            with open(path, "w", encoding="utf-8") as fh:
+                fh.write(LINE + "\n")
         except OSError:
             pass
+    print(LINE)
 
 
 if __name__ == "__main__":
-    write_entry()
+    main()
